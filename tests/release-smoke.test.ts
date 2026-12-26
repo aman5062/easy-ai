@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { createAI, LLMProvider } from '../src';
+import { createAI, LLMProvider, useRouter } from '../src';
 
 async function main(): Promise<void> {
   const provider = new LLMProvider({
@@ -45,6 +45,21 @@ async function main(): Promise<void> {
     outputSchema: { description: 'release smoke' }
   });
   assert.equal(structured.ok, true);
+
+  const modelsUsed: Array<string | undefined> = [];
+  const recorder = {
+    name: 'model-recorder',
+    query: async (_prompt: string, options?: { model?: string }) => {
+      modelsUsed.push(options?.model);
+      return { answer: 'ok', tokens: 1, cost: 0 };
+    }
+  };
+  await createAI({ auto: true, model: 'my-model', providerInstance: recorder }).ask('hello');
+  await createAI({ auto: true, providerInstance: recorder }).ask('hello');
+  await createAI({ auto: true, model: 'my-model', providerInstance: recorder })
+    .use(useRouter({ simple: 'small-model' }))
+    .ask('hello');
+  assert.deepEqual(modelsUsed, ['my-model', 'gpt-3.5-turbo', 'small-model']);
 
   console.log('release smoke tests passed');
 }

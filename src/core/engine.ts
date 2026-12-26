@@ -84,6 +84,10 @@ export class AIEngine {
     this.lastRuntime = await this.pipeline.execute(context, async (pipeline) => {
       if (this.config.auto) {
         this.autoMode.tune(context, pipeline);
+        // A model the user chose wins over auto mode's pick.
+        if (this.config.model) {
+          context.metadata.selectedModel = this.config.model;
+        }
       }
     });
 
