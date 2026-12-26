@@ -60,12 +60,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/yourusername/easy-ai.git"
+    "url": "git+https://github.com/aman5062/easy-ai.git"
   },
   "bugs": {
-    "url": "https://github.com/yourusername/easy-ai/issues"
+    "url": "https://github.com/aman5062/easy-ai/issues"
   },
-  "homepage": "https://github.com/yourusername/easy-ai#readme",
+  "homepage": "https://github.com/aman5062/easy-ai#readme",
   "devDependencies": {
     "@types/node": "^20.11.0",
     "tsup": "^8.0.1",
